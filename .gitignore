@@ -2,3 +2,20 @@
 *.log
 data/*
 **/node_modules
+
+## ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.csproj.user
+*.dll
+*.exe
+*.pdb
+.vs/
+*.DotSettings.user
+[Pp]ackages/
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
