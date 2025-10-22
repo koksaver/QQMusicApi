@@ -1,5 +1,5 @@
-FROM node:12.18.3
-
+# 第一阶段：构建阶段
+FROM node:24.10.0-alpine
 USER root
 
 WORKDIR /home/qqmusic
