@@ -1,16 +1,23 @@
-# 第一阶段：构建阶段
-FROM node:24.10.0-alpine
-USER root
+# Build stage
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
 
-WORKDIR /home/qqmusic
+# Copy csproj and restore dependencies
+COPY QQMusicApi.csproj .
+RUN dotnet restore
 
+# Copy everything else and build
 COPY . .
+RUN dotnet publish -c Release -o /app/publish
 
-VOLUME ["./data","./bin"]
+# Runtime stage
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build /app/publish .
 
-RUN npm config set registry https://registry.npmmirror.com \
-    && npm install && npm install cross-env -g
-
+# Expose port
 EXPOSE 80
+ENV PORT=80
 
-CMD ["cross-env","PORT=80","node","/home/qqmusic/bin/www"]
+# Start the application
+ENTRYPOINT ["dotnet", "QQMusicApi.dll"]
